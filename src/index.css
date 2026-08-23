@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #F5E7CE;
+    --bg-card: #FFF9EE;
+    --bg-secondary: #E6D0AA;
+    --text-primary: #2B1A12;
+    --text-secondary: #4A2F20;
+    --btn-primary: #5A351F;
+    --btn-text: #FFFFFF;
+    --gold-dark: #7A5100;
+    --gold-mid: #C89B3C;
+    --alert-red: #713126;
+    --confirm-green: #3F5128;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    color: #2B1A12;
+    background-color: #F5E7CE;
+  }
+
+  h1, h2, h3, .font-serif-title {
+    font-family: 'Cinzel', Georgia, serif;
+    letter-spacing: 0.02em;
+  }
+
+  /* Accessible focus indicators: thick gold with high contrast */
+  :focus-visible {
+    outline: 3px solid #7A5100 !important;
+    outline-offset: 2px !important;
+  }
+}
+
+/* High Contrast Mode */
+.high-contrast {
+  --bg-primary: #000000 !important;
+  --bg-card: #121212 !important;
+  --bg-secondary: #1F1F1F !important;
+  --text-primary: #FFFFFF !important;
+  --text-secondary: #EEEEEE !important;
+  --btn-primary: #FFD54A !important;
+  --btn-text: #000000 !important;
+  --gold-dark: #FFD54A !important;
+  --gold-mid: #FFD54A !important;
+  --alert-red: #FF7777 !important;
+  --confirm-green: #77FF88 !important;
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+}
+
+.high-contrast * {
+  border-color: #FFD54A !important;
+}
+
+.high-contrast .bg-card,
+.high-contrast [data-theme="card"] {
+  background-color: #121212 !important;
+  color: #FFFFFF !important;
+}
+
+.high-contrast .bg-surface {
+  background-color: #000000 !important;
+}
+
+.high-contrast :focus-visible {
+  outline: 3px solid #FFD54A !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 5px #000000 !important;
+}
+
+.high-contrast button.btn-primary {
+  background-color: #FFD54A !important;
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+
+/* Text Size scaling utilities */
+.text-scale-sm {
+  font-size: 0.925rem;
+}
+.text-scale-base {
+  font-size: 1rem;
+}
+.text-scale-lg {
+  font-size: 1.15rem;
+}
+.text-scale-xl {
+  font-size: 1.35rem;
+}
+.text-scale-2xl {
+  font-size: 1.55rem;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.reduced-motion *,
+.reduced-motion ::before,
+.reduced-motion ::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Print layout for final report */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  header, nav, .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .page-break {
+    page-break-before: always;
+  }
+}

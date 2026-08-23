@@ -1,0 +1,6 @@
+{
+  "name": "Guardiões da Memória: Arquivos do Tempo",
+  "description": "Jogo educacional interativo e acessível sobre a preservação de memórias, patrimônio e fontes históricas comunitárias.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
